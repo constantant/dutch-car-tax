@@ -1,23 +1,9 @@
-import { enableProdMode, TRANSLATIONS, TRANSLATIONS_FORMAT } from '@angular/core';
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+/// <reference types="@angular/localize" />
 
-import { AppModule } from './app/app.module';
-import { environment } from './environments/environment';
-import 'hammerjs';
+import { bootstrapApplication } from '@angular/platform-browser';
 
-if (environment.production) {
-  enableProdMode();
-}
+import { App } from './app/app';
+import { appConfig } from './app/app.config';
 
-// declare const require;
-// const translations = require(`raw-loader!./locale/messages.fr.xlf`);
-
-platformBrowserDynamic().bootstrapModule(AppModule
-//   , {
-//   providers: [
-//     { provide: TRANSLATIONS, useValue: translations },
-//     { provide: TRANSLATIONS_FORMAT, useValue: 'xlf' }
-//   ]
-// }
-)
-  .catch(err => console.log(err));
+bootstrapApplication(App, appConfig)
+  .catch((err) => console.error(err));

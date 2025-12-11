@@ -1,99 +1,48 @@
-@import "~@angular/material/prebuilt-themes/indigo-pink.css";
-@import url("./assets/css/fontawesome-all.css");
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap");
+@import url("https://fonts.googleapis.com/icon?family=Material+Icons");
+
+:root {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light dark;
+
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
 body {
-    font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
 }
 
-label {
-    margin-bottom: 0;
+/* You can add global styles to this file, and also import other style files */
+
+html, body {
+  height: 100%;
 }
 
-h1,
-h2,
-h3,
-h4 {
-    font-weight: 100;
-}
-
-.mat-button-toggle-checked {
-    background-color: #ff4081 !important;
-}
-
-#taxform {
-    margin: 0 auto;
-    min-width: 350px;
-}
-
-#resetButton {
-    display: flex;
-    justify-content: space-between;
-}
-
-#priceHeader {
-    text-align: center;
-    font-weight: normal;
-}
-
-#priceHeader span {
-    display: block;
-    font-weight: 100;
-    font-size: 0.4em;
-}
-
-#currentSliderValue {
-    color: #ff4081;
-    font-size: 1.2em;
-}
-
-#sliderData {
-    display: flex;
-    justify-content: center;
-}
-
-.mat-slider-thumb {
-    display: flex;
-    visibility: hidden;
-    align-items: center;
-    background-color: transparent !important;
-    font-family: "Font Awesome 5 Free";
-    font-weight: 900;
-    width: 20px;
-    transform: initial !important;
-}
-
-.mat-slider-thumb:before {
-    visibility: visible;
-    display: inline-block;
-    position: relative;
-    content: "\f1b9" !important;
-    width: 20px;
-    -webkit-transform: translate3d(0, 0, 0); // Chrome bug fix that prevents cutting off SVG icons;
-}
-
-.motorcycle .mat-slider-wrapper .mat-slider-thumb-container .mat-slider-thumb:before {
-    content: "\f21c" !important;
-}
-
-.lightTruck .mat-slider-wrapper .mat-slider-thumb-container .mat-slider-thumb:before {
-    content: "\f0d1" !important;
-}
-
-.heavyTruck .mat-slider-wrapper .mat-slider-thumb-container .mat-slider-thumb:before {
-    content: "\f4df" !important;
-}
-
-.cdk-overlay-pane {
-    .mat-menu-panel {
-        position: relative;
-        left: -20% !important;
-    }
-}
-
-@media screen and (min-width: 550px) {
-    .cdk-overlay-pane {
-        .mat-menu-panel {
-            position: relative;
-            left: -100% !important;
-        }
-    }
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
 }
